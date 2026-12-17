@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="pt-BR" data-type="software" data-motion>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="site-kind" content="software" />
+    <meta name="page-type" content="software" />
+    <title>André Dourado — Desenvolvedor de software</title>
+    <meta
+      name="description"
+      content="Portfólio de André Zardini Dourado, desenvolvedor de software e cofundador da KD Solutions em São José do Rio Preto, SP. Conheça meus projetos de web, dados e automação."
+    />
+    <meta property="og:title" content="André Dourado — Desenvolvedor de software" />
+    <meta
+      property="og:description"
+      content="Projetos, trajetória e contato de André Dourado, cofundador da KD Solutions."
+    />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://andrezd.vercel.app/" />
+    <meta property="og:image" content="https://andrezd.vercel.app/assets/capa.jpg" />
+    <meta property="og:image:alt" content="André Dourado, desenvolvedor de software" />
+    <link rel="icon" href="assets/ad.svg" type="image/svg+xml" />
+    <script>
+      try {
+        if (localStorage.getItem('ad.theme') === 'light')
+          document.documentElement.dataset.theme = 'light';
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="assets/motion/motion.css" />
+    <link rel="stylesheet" href="style.css?v=red1" />
+    <script defer src="main.js?v=portrait2"></script>
+    <script defer src="forma.js?v=red1"></script>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12H20m-7-7 7 7-7 7" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="12" height="12" rx="2" />
+        <path d="M5 15a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2" />
+      </symbol>
+    </svg>
+    <header>
+      <a class="brand" href="#inicio" aria-label="André Dourado, início"
+        ><img width="109" height="60" src="assets/ad.svg" alt=""
+      /></a>
+      <div class="tools">
+        <button id="language" type="button" lang="en" aria-label="Switch to English">EN</button>
+        <button id="theme" type="button" aria-label="Ativar modo claro">
+          <svg class="sun" aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5M18.5 18.5 20 20M4 20l1.5-1.5m13-13L20 4" />
+          </svg>
+          <svg class="moon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z" />
+          </svg>
+        </button>
+        <button
+          id="sound"
+          type="button"
+          aria-label="Som de navegação"
+          aria-pressed="false"
+          title="Ativar som"
+        >
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </button>
+        <button id="menu" type="button" aria-expanded="false" aria-controls="nav">
+          Menu <span></span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section id="inicio" aria-labelledby="name" class="active" tabindex="-1">
+        <div class="wrap hero">
+          <div class="intro">
+            <h1 id="name">
+              <span>André</span> <span>Dourado<b>.</b></span>
+            </h1>
+            <p data-en="Software developer">Desenvolvedor de software</p>
+            <div class="actions">
+              <a class="btn pill primary" href="#projetos"
+                ><span data-en="View projects">Ver projetos</span
+                ><svg aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+              <a
+                class="btn pill download"
+                href="assets/curriculo-andre-dourado.pdf"
+                download="Andre-Dourado-CV.pdf"
+                target="_blank"
+                rel="noopener"
+                ><span data-en="Résumé (PT)">Baixar currículo</span
+                ><svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="sculpture" aria-hidden="true">
+            <img
+              width="1250"
+              height="1250"
+              srcset="assets/forma-p.webp?v=red1 640w, assets/forma.webp?v=red1 1250w"
+              sizes="(max-aspect-ratio: 1/1) 83vw, 45vw"
+              src="assets/forma.webp?v=red1"
+              alt=""
+            />
+            <canvas id="forma"></canvas>
+          </div>
+        </div>
+      </section>
+      <section id="sobre" aria-labelledby="about-title" tabindex="-1" inert>
+        <div class="wrap about">
+          <div class="portrait">
+            <img
+              width="1536"
+              height="1024"
+              srcset="assets/andre-apresentacao-p.webp 768w, assets/andre-apresentacao.webp 1536w"
+              sizes="(max-aspect-ratio: 1/1) min(80vw, 45svh), min(49vw, 960px)"
+              src="assets/andre-apresentacao.webp"
+              alt="André Dourado"
+            />
+          </div>
+          <div>
+            <h2 id="about-title"><span data-en="About">Sobre</span><b>.</b></h2>
+            <div class="job">
+              <a href="https://kdsolutionsweb.com.br/" target="_blank" rel="noopener"
+                >KD Solutions <svg class="up"><use href="#arrow" /></svg
+              ></a>
+              <time datetime="2026-06" data-en="Jun 2026 – Present">Jun 2026 – atual</time>
+            </div>
+            <p
+              data-en="I’m André Zardini Dourado, co-founder and web developer at KD Solutions in São José do Rio Preto, Brazil."
+            >
+              Sou André Zardini Dourado, cofundador e desenvolvedor web da KD Solutions em São José do
+              Rio Preto.
+            </p>
+            <p
+              data-en="I talk to clients, plan releases with the team and build responsive sites. I also integrate forms, automate tasks and deploy sites on Vercel and Cloudflare."
+            >
+              Converso com clientes, planejo entregas com a equipe e desenvolvo sites responsivos. Também
+              integro formulários, automatizo tarefas e publico sites na Vercel e na Cloudflare.
+            </p>
+            <button class="btn pill" id="story">
+              <span data-en="My experience">Minha trajetória</span>
+              <svg class="up"><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="dev" aria-labelledby="dev-title" tabindex="-1" inert>
+        <div class="wrap dev">
+          <div class="skills">
+            <span style="--i: 0"
+              ><img width="24" height="24" src="assets/icons/html5.svg" alt="" />HTML5</span
+            >
+            <span style="--i: 1"
+              ><img width="24" height="24" src="assets/icons/css.svg" alt="" />CSS</span
+            >
+            <span style="--i: 2"
+              ><img width="24" height="24" src="assets/icons/javascript.svg" alt="" />JavaScript</span
+            >
+            <span style="--i: 3"
+              ><img width="24" height="24" src="assets/icons/typescript.svg" alt="" />TypeScript</span
+            >
+            <span style="--i: 4"
+              ><img width="24" height="24" src="assets/icons/git.svg" alt="" />Git</span
+            >
+          </div>
+          <div class="dev-copy">
+            <h2 id="dev-title">Dev<b>.</b></h2>
+            <p
+              data-en="I started using Python and SQL while studying data science. At KD Solutions, I build dashboards and automate tasks. I’m now focusing on back-end development, APIs and databases."
+            >
+              Aprendi Python e SQL no curso técnico de Ciência de Dados. Na KD Solutions, crio dashboards
+              e automações. Hoje aprofundo meus estudos em back-end, APIs e bancos de dados.
+            </p>
+            <a class="btn pill" href="#projetos"
+              ><span data-en="View projects">Ver projetos</span> <svg><use href="#arrow" /></svg
+            ></a>
+          </div>
+          <div class="skills right">
+            <span style="--i: 0"
+              ><img width="24" height="24" src="assets/icons/python.svg" alt="" />Python</span
+            >
+            <span style="--i: 1"
+              ><img width="24" height="24" src="assets/icons/php.svg" alt="" />PHP</span
+            >
+            <span style="--i: 2"
+              ><img width="24" height="24" src="assets/icons/mysql.svg" alt="" />MySQL</span
+            >
+            <span style="--i: 3"
+              ><img width="24" height="24" src="assets/icons/cloudflare.svg" alt="" />Cloudflare</span
+            >
+            <span style="--i: 4"
+              ><img width="24" height="24" src="assets/icons/vercel.svg" alt="" />Vercel</span
+            >
+          </div>
+        </div>
+      </section>
+      <section id="projetos" aria-labelledby="projects-title" tabindex="-1" inert>
+        <div class="wrap work">
+          <h2 id="projects-title"><span data-en="Projects">Projetos</span><b>.</b></h2>
+          <div class="gallery">
+            <div id="list"></div>
+            <button id="preview" aria-label="Abrir projeto em destaque">
+              <span
+                ><svg class="up"><use href="#arrow" /></svg
+              ></span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="contato" aria-labelledby="contact-title" tabindex="-1" inert>
+        <div class="wrap contact">
+          <h2 id="contact-title">
+            <span data-en="Let’s">Vamos</span><br /><span data-en="talk">conversar</span
+            ><b data-en=".">?</b>
+          </h2>
+          <div class="email">
+            <a href="mailto:andredourado2008@gmail.com">andredourado2008@gmail.com</a>
+            <button id="clipboard" aria-label="Copiar e-mail" title="Copiar e-mail">
+              <svg><use href="#copy" /></svg>
+            </button>
+            <span role="status"></span>
+          </div>
+          <div class="social">
+            <a href="https://github.com/andredourado08" target="_blank" rel="noopener"
+              >GitHub <svg class="up"><use href="#arrow" /></svg
+            ></a>
+            <a
+              href="https://www.linkedin.com/in/andr%C3%A9-zardini-dourado-02bab127a/"
+              target="_blank"
+              rel="noopener"
+              >LinkedIn <svg class="up"><use href="#arrow" /></svg
+            ></a>
+            <a href="https://kdsolutionsweb.com.br/" target="_blank" rel="noopener"
+              >KD Solutions <svg class="up"><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div class="controls" role="group" aria-label="Navegação entre telas">
+      <button id="advance">
+        <span
+          ><svg><use href="#arrow" /></svg></span
+        ><span>Role para explorar</span>
+      </button>
+      <div class="progress">
+        <span id="current">01</span>
+        <nav aria-label="Progresso"></nav>
+        <span>05</span>
+      </div>
+    </div>
+    <nav id="nav" aria-label="Seções" inert>
+      <div class="wrap">
+        <a href="#inicio" data-en="Home">Início</a>
+        <a href="#sobre" data-en="About">Sobre</a>
+        <a href="#dev">Dev</a>
+        <a href="#projetos" data-en="Projects">Projetos</a>
+        <a href="#contato" data-en="Contact">Contato</a>
+        <button class="motion-control" aria-pressed="false">Pausar animações</button>
+      </div>
+    </nav>
+    <dialog aria-labelledby="detail-title">
+      <button class="close" aria-label="Fechar" autofocus>
+        <svg><use href="#close" /></svg>
+      </button>
+      <article></article>
+    </dialog>
+    <template id="history">
+      <h2 id="detail-title"><span data-en="My experience">Minha trajetória</span><b>.</b></h2>
+      <h3>KD Solutions</h3>
+      <p
+        data-en="I co-founded KD Solutions in June 2026. I work with clients to decide what their sites need, build pages with the team and make improvements after launch."
+      >
+        Em junho de 2026, cofundei a KD Solutions. Defino com os clientes o que cada site precisa fazer,
+        desenvolvo as páginas com a equipe e acompanho as melhorias após a publicação.
+      </p>
+      <p
+        data-en="For Fama Eletromotores, our team connected the catalog to WhatsApp. When someone requests a quote, the message includes the model they selected."
+      >
+        Na Fama Eletromotores, por exemplo, nossa equipe integrou o catálogo ao WhatsApp. Quando alguém
+        pede um orçamento, o modelo escolhido já aparece na mensagem.
+      </p>
+      <h3 data-en="Data science">Ciência de Dados</h3>
+      <p
+        data-en="I completed my technical program at Senac São José do Rio Preto in 2026. I used Python to prepare data, SQL to query it and Power BI to present the results."
+      >
+        Concluí o curso técnico no Senac São José do Rio Preto em 2026. Usei Python para preparar dados,
+        SQL para fazer consultas e Power BI para apresentar os resultados.
+      </p>
+      <h3 data-en="Back-end development">Back-end</h3>
+      <p
+        data-en="I built two versions of Quem Faz, a local services directory. One uses TypeScript and Cloudflare Workers. The other runs on PHP and MySQL."
+      >
+        No Quem Faz, explorei duas maneiras de construir a mesma plataforma. Uma versão usa TypeScript e
+        Cloudflare Workers. A outra roda em PHP e MySQL.
+      </p>
+      <a class="btn pill" href="#projetos"
+        ><span data-en="View projects">Ver projetos</span><svg><use href="#arrow" /></svg
+      ></a>
+    </template>
+  </body>
+</html>
