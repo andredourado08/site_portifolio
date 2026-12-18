@@ -276,7 +276,11 @@
     translationNodes.forEach((el, i) => (el.textContent = tr(originals[i], el.dataset.en)));
     $('.brand').setAttribute('aria-label', tr('André Dourado, início', 'André Dourado, home'));
     $('#sound').setAttribute('aria-label', tr('Som de navegação', 'Navigation sounds'));
-    label($('.download'), tr('Baixar currículo em PDF', 'Download résumé in Portuguese (PDF)'));
+    const resume = $('.download');
+    resume.href = tr('assets/curriculo-andre-dourado.pdf', 'assets/andre-dourado-resume-en.pdf');
+    resume.download = tr('Andre-Dourado-CV.pdf', 'Andre-Zardini-Dourado-Resume-EN.pdf');
+    resume.hreflang = root.lang;
+    label(resume, tr('Baixar currículo em PDF', 'Download CV in English (PDF)'));
     label($('#clipboard'), tr('Copiar e-mail', 'Copy email address'));
     label($('.close'), tr('Fechar', 'Close'));
     $('.controls').setAttribute('aria-label', tr('Navegação entre telas', 'Section navigation'));
