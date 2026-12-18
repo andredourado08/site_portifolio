@@ -132,25 +132,27 @@
     {
       id: 'quem',
       title: 'Quem Faz',
-      category: ['Em desenvolvimento', 'In development'],
-      type: ['Projeto pessoal · Em desenvolvimento', 'Personal project · In development'],
+      category: ['Serviços locais', 'Local services'],
+      type: ['Projeto pessoal · Demonstração interativa', 'Personal project · Interactive demo'],
       challenge: [
-        'Como encontrar profissionais por cidade e profissão sem expor os currículos de quem se cadastra?',
-        'How can clients find professionals by city and trade while keeping uploaded résumés private?',
+        'Como comparar prestadores de serviços em São José do Rio Preto antes de pedir um orçamento?',
+        'How can people in São José do Rio Preto compare local service providers before requesting a quote?',
       ],
       role: [
-        'Criei o cadastro, a autenticação e os perfis de profissionais.',
-        'I built the registration, sign-in and professional profiles.',
+        'Desenvolvi a busca por serviço e região, os perfis e a comparação de até três profissionais. Também criei os fluxos de favoritos, conversa e pedido de orçamento.',
+        'I built search by service and area, professional profiles and a tool to compare up to three providers. I also designed the flows for saving favorites, chatting and requesting quotes.',
       ],
       solution: [
-        'Separei os dados públicos dos arquivos enviados. Implementei duas versões da plataforma, uma com TypeScript e Cloudflare Workers e outra com PHP e MySQL.',
-        'I separated public profile data from uploaded files. I implemented two versions, one with TypeScript and Cloudflare Workers and another with PHP and MySQL.',
+        'Na demonstração, os filtros ficam no endereço da página para que a busca possa ser compartilhada. O navegador guarda os favoritos e as comparações no localStorage.',
+        'In the demo, the URL stores search filters so visitors can share a search. The browser saves favorites and comparisons in localStorage.',
       ],
       result: [
-        'No protótipo, cada profissional escolhe quando aparecer na busca. O currículo fica fora dos resultados públicos.',
-        'In the prototype, professionals decide when to appear in search. Résumés stay out of public results.',
+        'O visitante compara preços e disponibilidade e simula uma conversa. O cadastro e os pedidos funcionam só no navegador. Use dados fictícios para testar.',
+        'Visitors can compare prices and availability and try a simulated conversation. Registration and requests run only in the browser. Use sample data to try the demo.',
       ],
-      stack: 'TypeScript, Cloudflare Workers, D1, R2, PHP, MySQL',
+      stack: 'HTML, CSS, JavaScript, Web Storage, Vercel',
+      site: 'https://quem-faz-tau.vercel.app/',
+      repo: 'https://github.com/andredourado08/quem_faz',
     },
     {
       id: 'doaconnect',
