@@ -73,6 +73,7 @@
       ],
       stack: 'WhatsApp, Vercel',
       site: 'https://www.famaeletromotores.com.br/',
+      repo: 'https://github.com/kdsolutions2026/Fama-Eletromotores',
     },
     {
       id: 'becker',
@@ -88,6 +89,7 @@
       ],
       stack: 'HTML, CSS, JavaScript, TypeScript, Cloudflare D1',
       site: 'https://salaobecker.com.br/',
+      repo: 'https://github.com/kdsolutions2026/Sal-o-BECKER',
     },
     {
       id: 'rayanni',
@@ -103,6 +105,7 @@
       ],
       stack: 'HTML, CSS, JavaScript',
       site: 'https://rayanni.com.br/',
+      repo: 'https://github.com/kdsolutions2026/Rayanni',
     },
     {
       id: 'kd',
@@ -118,6 +121,7 @@
       ],
       stack: 'JavaScript, GSAP, Vercel, Resend',
       site: 'https://kdsolutionsweb.com.br/',
+      repo: 'https://github.com/kdsolutions2026/KD-Solutions',
     },
   ];
 

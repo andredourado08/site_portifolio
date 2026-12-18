@@ -481,9 +481,14 @@ h2 {
   margin-top: 4vh;
   width: max-content;
 }
-.pill:hover {
-  background: var(--ink);
-  color: #111;
+/* Troca texto e fundo juntos, sem perder contraste durante a animação. */
+:root .btn.pill {
+  transition-property: transform;
+}
+:root .btn.pill:is(:hover, :focus-visible, :active) {
+  background: var(--action-red);
+  border-color: var(--action-red);
+  color: #fff;
 }
 .dev {
   grid-template-columns: 1fr 2.6fr 1fr;
@@ -714,13 +719,15 @@ article small {
 }
 article .links {
   display: flex;
+  margin-top: 24px;
   gap: 12px;
   flex-wrap: wrap;
 }
 article .pill {
   font-size: 16px;
   gap: 12px;
-  margin-top: 24px;
+  margin-top: 0;
+  justify-content: center;
   padding: 12px 20px;
 }
 @media (max-aspect-ratio: 1/1) {
@@ -878,7 +885,18 @@ article .pill {
     gap: 0;
   }
   article .links {
-    gap: 0 8px;
+    gap: 10px;
+  }
+  article .links .pill {
+    flex: 1 1 auto;
+    font-size: 15px;
+    gap: 8px;
+    padding: 12px 14px;
+    white-space: nowrap;
+  }
+  article .links svg {
+    width: 19px;
+    height: 19px;
   }
 }
 @media (max-height: 740px) and (max-aspect-ratio: 1/1) {
@@ -1070,8 +1088,9 @@ body.paused *::after {
   color: #fff;
   border-color: transparent;
 }
-.actions .primary:hover {
+:root .actions .btn.primary:is(:hover, :focus-visible, :active) {
   background: var(--ink);
+  border-color: var(--ink);
   color: var(--bg);
 }
 .primary:hover svg {
@@ -1146,17 +1165,10 @@ article img + h3 {
 [data-theme='light'] .progress a:not([aria-current]):not(:has(~ a[aria-current])):not(:hover)::before {
   background: #21181c38;
 }
-[data-theme='light'] .pill:hover {
-  color: white;
-}
 [data-theme='light'] :is(.actions .primary, #advance:hover span:first-child, #preview span) {
   background: var(--action-red);
   color: #fff;
   border-color: transparent;
-}
-[data-theme='light'] .actions .primary:hover {
-  background: #201c1e;
-  color: #fff;
 }
 [data-theme='light'] #preview {
   box-shadow: 0 24px 60px #180d1129;
