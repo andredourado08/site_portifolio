@@ -54,25 +54,27 @@
     void main(){
       vec3 N=normalize(n);
       vec3 r=reflect(vec3(0.,0.,-1.),N);
-      float rim=pow(1.-abs(N.z),2.);
-      float h=dot(N,normalize(vec3(-.42,.85,.31)));
-      float l=.12+.25*max(0.,h)+.18*rim;
-      l+=.55*strip(r.y-.55*r.x-.14,.54);
-      l+=.42*strip(r.x+.72,.23)+.62*strip(r.y+.75,.12);
-      l+=.52*strip(r.x-.87,.1)+.5*strip(h-.92,.09);
-      float shade=smoothstep(-1.85,1.3,p.z);
-      l=pow(l,1.32)*1.12; l*=.29+.71*shade;
+      float rim=pow(max(0.,1.-abs(N.z)),2.);
+      // Reflexos largos na parte superior e recorte fino na lateral.
+      float key=r.y-.48*r.x-.21;
+      float l=.15+.18*rim+.14*max(0.,N.y);
+      l+=.64*exp(-key*key*6.)+.37*strip(r.x+.72,.23);
+      l+=.55*strip(r.y+.75,.12)+.64*strip(r.x-.87,.09);
+      l+=.45*strip(dot(N,normalize(vec3(-.42,.85,.31)))-.92,.09);
+      float shade=smoothstep(-2.,1.28,p.z);
+      l=pow(l,1.28)*1.12*(.34+.66*shade);
       // Suaviza as linhas menores que um pixel para reduzir o efeito moiré durante a rotação.
       float f=(uv.y+uv.x)*72.;
       float w=length(vec2(dFdx(f),dFdy(f)));
       float bands=cos(6.2831853*f);
-      float groove=.53+.42*bands*(1.-smoothstep(.14,.55,w));
+      float groove=.54+.32*bands*(1.-smoothstep(.14,.55,w));
       float glint=.08*pow(.5+.5*bands,5.)*(1.-smoothstep(.09,.30,w));
       float shine=strip(r.x-r.y*.45-.25,.055)+.6*strip(r.y-.7,.065);
-      float silver=.025+(l+.3*shine)*(.17+.73*groove+glint);
-      float edge=strip(r.y+.4*r.x+.57,.12)*(.28+.72*rim);
-      vec3 metal=vec3(.97,.99,1.03)*silver;
-      metal+=vec3(.36,.022,.042)*edge*(.52+groove);
+      float silver=.022+(l+.32*shine)*(.19+.73*groove+glint);
+      float edge=strip(r.y+.4*r.x+.57,.105)*(.24+.76*rim);
+      vec3 metal=vec3(.96,.985,1.03)*silver;
+      metal+=vec3(.43,.026,.05)*edge*(.5+groove)*(.6+.4*shade);
+      metal+=vec3(.13,.007,.016)*rim*max(0.,-N.y);
       metal=mix(metal,metal*.81+.036,lightMode);
       color=vec4(metal,1.);
     }`,
@@ -121,7 +123,7 @@
     const playing = !reduce.matches && !document.body.classList.contains('paused');
     if (playing) {
       t += dt;
-      const ease = 1 - Math.exp(-5.4 * dt);
+      const ease = 1 - Math.exp(-3.3 * dt);
       x += (tx - x) * ease;
       y += (ty - y) * ease;
     }
@@ -137,9 +139,9 @@
     gl.uniform1f(lightMode, document.documentElement.dataset.theme === 'light' ? 1 : 0);
     gl.uniform3f(
       angle,
-      0.17 + 0.1 * Math.sin(t * 0.24) + y,
-      -0.23 + 0.11 * Math.sin(t * 0.21) + x,
-      0.52 + t * 0.034 + x * 0.46,
+      0.17 + 0.085 * Math.sin(t * 0.17) + y,
+      -0.23 + 0.1 * Math.sin(t * 0.14) + x,
+      0.52 + t * 0.022 + x * 0.36,
     );
     gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
     canvas.classList.add('rendered');
@@ -151,10 +153,10 @@
       raf = requestAnimationFrame(frame);
   }
   window.addEventListener('pointermove', (e) => {
-    if (canvas.closest('[inert]')) return;
+    if (e.pointerType !== 'mouse' || canvas.closest('[inert]') || reduce.matches) return;
     const box = canvas.getBoundingClientRect();
-    tx = Math.tanh(2.6 * ((e.clientX - box.left) / box.width - 0.5)) * 0.3;
-    ty = Math.tanh(2.6 * ((e.clientY - box.top) / box.height - 0.5)) * 0.24;
+    tx = Math.tanh(2.4 * ((e.clientX - box.left) / box.width - 0.5)) * 0.19;
+    ty = Math.tanh(2.4 * ((e.clientY - box.top) / box.height - 0.5)) * 0.15;
   });
   function center() {
     tx = ty = 0;

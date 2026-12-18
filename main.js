@@ -30,12 +30,144 @@
     sound;
   const projects = [
     {
+      id: 'kd',
+      title: 'KD Solutions',
+      category: ['Institucional', 'Company'],
+      type: ['Site institucional · KD Solutions', 'Company website · KD Solutions'],
+      challenge: [
+        'Quem conhece a KD pelo site precisa de um canal direto para pedir um orçamento.',
+        'Visitors need a direct way to request a quote from KD.',
+      ],
+      role: [
+        'Desenvolvi páginas responsivas com a equipe da empresa que cofundei. Trabalhei na integração do formulário de contato e na configuração da publicação.',
+        'I built responsive pages with the team at the company I co-founded. I also worked on the contact form integration and deployment setup.',
+      ],
+      solution: [
+        'Uma função na Vercel valida os dados e envia a mensagem pelo Resend. O endereço do cliente vai no campo de resposta, e a chave do serviço fica no servidor.',
+        'A Vercel function validates the request and sends it through Resend. The customer’s address goes in the reply-to field and the API key stays on the server.',
+      ],
+      result: [
+        'A equipe recebe o pedido por e-mail e pode responder ao cliente na mesma conversa.',
+        'The team receives each request by email and can reply to the customer in the same thread.',
+      ],
+      stack: 'JavaScript, GSAP, Vercel, Resend',
+      site: 'https://kdsolutionsweb.com.br/',
+      repo: 'https://github.com/kdsolutions2026/KD-Solutions',
+    },
+    {
+      id: 'fama',
+      title: 'Fama Eletromotores',
+      category: ['Catálogo', 'Catalog'],
+      type: ['Catálogo industrial · KD Solutions', 'Industrial catalog · KD Solutions'],
+      challenge: [
+        'Motores, bombas e redutores podem parecer iguais nas fotos. O comprador precisa comparar as especificações e pedir o modelo certo.',
+        'Motors, pumps and gearboxes can look alike in photos. Buyers need to compare specifications and request the right model.',
+      ],
+      role: [
+        'Trabalhei com a equipe da KD no desenvolvimento do site e do catálogo de motores, bombas e redutores da Fama.',
+        'I worked with the KD team to develop Fama’s website and catalog of motors, pumps and gear reducers.',
+      ],
+      solution: [
+        'A busca combina a categoria com as especificações do catálogo. O botão de orçamento inclui o modelo selecionado na mensagem de WhatsApp.',
+        'Search matches categories and specifications against the catalog. The quote button includes the selected model in the WhatsApp message.',
+      ],
+      result: [
+        'O comprador confere os dados técnicos no site e inicia a conversa com o vendedor sem precisar redigitar o modelo.',
+        'Buyers can review specifications and start a conversation with sales without retyping the model.',
+      ],
+      stack: 'Next.js, React, TypeScript, WhatsApp, Vercel',
+      site: 'https://www.famaeletromotores.com.br/',
+      repo: 'https://github.com/kdsolutions2026/Fama-Eletromotores',
+    },
+    {
+      id: 'becker',
+      title: 'Salão Becker',
+      category: ['Loja virtual', 'Online store'],
+      type: ['Site e loja · KD Solutions', 'Website and online store · KD Solutions'],
+      challenge: [
+        'O salão precisava reunir agendamentos e vendas no mesmo site. Na loja, repetir uma tentativa de pagamento não deveria gerar uma segunda cobrança.',
+        'The salon needed bookings and shopping in one place. Retrying a payment should not charge the customer twice.',
+      ],
+      role: [
+        'Participei do desenvolvimento do site do salão com a equipe da KD. Nosso trabalho reuniu a apresentação dos serviços e a loja no mesmo site.',
+        'I worked with the KD team on the salon website. Together we brought the service directory and online store into one place.',
+      ],
+      solution: [
+        'A loja registra o pedido no Cloudflare D1 antes de chamar o Mercado Pago. Se a mesma tentativa se repetir, o sistema reutiliza a chave que identifica o pagamento.',
+        'The checkout saves a pending order in Cloudflare D1 before calling Mercado Pago. It reuses the same idempotency key when a payment attempt is retried.',
+      ],
+      result: [
+        'O cliente pode agendar pelo WhatsApp ou comprar produtos. A loja associa as notificações de pagamento ao pedido original.',
+        'Customers can book via WhatsApp or buy products. The shop matches payment notifications to the original order.',
+      ],
+      stack: 'JavaScript, TypeScript, Cloudflare Workers, D1, Mercado Pago',
+      site: 'https://salaobecker.com.br/',
+      repo: 'https://github.com/kdsolutions2026/Sal-o-BECKER',
+    },
+    {
+      id: 'rayanni',
+      title: 'Rayanni',
+      category: ['Galeria', 'Gallery'],
+      type: ['Galeria de arte · KD Solutions', 'Art gallery · KD Solutions'],
+      challenge: [
+        'A artista queria expor seu trabalho e receber pedidos de várias peças em uma única conversa.',
+        'The artist wanted to showcase her work and receive orders for several pieces in a single conversation.',
+      ],
+      role: [
+        'Desenvolvi com a equipe da KD a galeria virtual da Rayanni, que combina o portfólio de arte com um catálogo de peças à venda.',
+        'I helped the KD team build Rayanni’s online gallery, combining her art portfolio with a catalog of pieces for sale.',
+      ],
+      solution: [
+        'O carrinho salva a seleção no navegador com localStorage. Na hora do pedido, o site transforma a lista de peças em uma mensagem de WhatsApp.',
+        'The cart saves selections in the browser using localStorage. At checkout, the website turns the list into a WhatsApp message.',
+      ],
+      result: [
+        'O visitante pode explorar outras páginas sem perder a seleção e enviar todas as peças escolhidas para a artista de uma vez.',
+        'Visitors can browse other pages without losing their selection and send the whole order to the artist at once.',
+      ],
+      stack: 'HTML, CSS, JavaScript',
+      site: 'https://rayanni.com.br/',
+      repo: 'https://github.com/kdsolutions2026/Rayanni',
+    },
+    {
+      id: 'quem',
+      title: 'Quem Faz',
+      category: ['Em desenvolvimento', 'In development'],
+      type: ['Projeto pessoal · Em desenvolvimento', 'Personal project · In development'],
+      challenge: [
+        'Como encontrar profissionais por cidade e profissão sem expor os currículos de quem se cadastra?',
+        'How can clients find professionals by city and trade while keeping uploaded résumés private?',
+      ],
+      role: [
+        'Criei o cadastro, a autenticação e os perfis de profissionais.',
+        'I built the registration, sign-in and professional profiles.',
+      ],
+      solution: [
+        'Separei os dados públicos dos arquivos enviados. Implementei duas versões da plataforma, uma com TypeScript e Cloudflare Workers e outra com PHP e MySQL.',
+        'I separated public profile data from uploaded files. I implemented two versions, one with TypeScript and Cloudflare Workers and another with PHP and MySQL.',
+      ],
+      result: [
+        'No protótipo, cada profissional escolhe quando aparecer na busca. O currículo fica fora dos resultados públicos.',
+        'In the prototype, professionals decide when to appear in search. Résumés stay out of public results.',
+      ],
+      stack: 'TypeScript, Cloudflare Workers, D1, R2, PHP, MySQL',
+    },
+    {
       id: 'doaconnect',
       title: 'Doaconnect',
+      category: ['Impacto social', 'Social impact'],
       type: ['Projeto escolar · KD Solutions', 'School project · KD Solutions'],
+      challenge: [
+        'Quem vai doar precisa descobrir qual instituição aceita o item e como chegar até lá.',
+        'Donors need to find an organization that accepts their item and get directions.',
+      ],
       role: [
         'Participei do desenvolvimento e da publicação do guia de doações de São José do Rio Preto com a equipe da KD Solutions.',
         'I helped the KD Solutions team build and publish a donation directory for São José do Rio Preto.',
+      ],
+      solution: [
+        'A busca combina filtros por tipo de doação com pesquisa por texto. O site trata os acentos antes de comparar os termos para encontrar variações da mesma palavra.',
+        'The search combines donation categories with free text. It normalizes accented characters before matching terms.',
       ],
       result: [
         'Quem vai doar pode filtrar os locais pelo tipo de item, conferir necessidades urgentes e traçar a rota até a instituição no mapa.',
@@ -44,84 +176,6 @@
       stack: 'HTML, CSS, JavaScript, Vercel',
       site: 'https://doaconnect.vercel.app/',
       repo: 'https://github.com/andredourado08/Doaconnect',
-    },
-    {
-      id: 'quem',
-      title: 'Quem Faz',
-      type: ['Plataforma de serviços · Projeto pessoal', 'Local services directory · Personal project'],
-      role: [
-        'Criei o cadastro, a autenticação e os perfis de profissionais. Implementei duas versões da plataforma, uma com TypeScript e Cloudflare Workers e outra com PHP e MySQL.',
-        'I built the registration, sign-in and professional profiles. I implemented the platform twice, first with TypeScript and Cloudflare Workers and then with PHP and MySQL.',
-      ],
-      result: [
-        'Clientes pesquisam por cidade e profissão. Cada prestador decide quando publicar o perfil e pode enviar um currículo sem deixá-lo exposto na busca.',
-        'Clients can search by city and trade. Professionals control when their profiles appear and can upload a résumé that stays out of public search results.',
-      ],
-      stack: 'TypeScript, Cloudflare Workers, D1, R2, PHP, MySQL',
-    },
-    {
-      id: 'fama',
-      title: 'Fama Eletromotores',
-      type: ['Catálogo industrial · KD Solutions', 'Industrial catalog · KD Solutions'],
-      role: [
-        'Trabalhei com a equipe da KD no desenvolvimento do site e do catálogo de motores, bombas e redutores da Fama.',
-        'I worked with the KD team to develop Fama’s website and catalog of motors, pumps and gear reducers.',
-      ],
-      result: [
-        'O cliente compara fotos e especificações antes de pedir um orçamento. O botão do produto já inclui o modelo escolhido na mensagem de WhatsApp.',
-        'Customers can compare photos and specifications before requesting a quote. The product button adds the selected model to the WhatsApp message.',
-      ],
-      stack: 'WhatsApp, Vercel',
-      site: 'https://www.famaeletromotores.com.br/',
-      repo: 'https://github.com/kdsolutions2026/Fama-Eletromotores',
-    },
-    {
-      id: 'becker',
-      title: 'Salão Becker',
-      type: ['Site e loja · KD Solutions', 'Website and online store · KD Solutions'],
-      role: [
-        'Participei do desenvolvimento do site do salão com a equipe da KD. Nosso trabalho reuniu a apresentação dos serviços e a loja no mesmo site.',
-        'I worked with the KD team on the salon website. Together we brought the service directory and online store into one place.',
-      ],
-      result: [
-        'O visitante conhece a equipe, consulta a galeria, solicita um agendamento pelo WhatsApp e pode reunir produtos no carrinho.',
-        'Visitors can meet the team, browse the gallery, request an appointment on WhatsApp and add products to a cart.',
-      ],
-      stack: 'HTML, CSS, JavaScript, TypeScript, Cloudflare D1',
-      site: 'https://salaobecker.com.br/',
-      repo: 'https://github.com/kdsolutions2026/Sal-o-BECKER',
-    },
-    {
-      id: 'rayanni',
-      title: 'Rayanni',
-      type: ['Galeria de arte · KD Solutions', 'Art gallery · KD Solutions'],
-      role: [
-        'Desenvolvi com a equipe da KD a galeria virtual da Rayanni, que combina o portfólio de arte com um catálogo de peças à venda.',
-        'I helped the KD team build Rayanni’s online gallery, combining her art portfolio with a catalog of pieces for sale.',
-      ],
-      result: [
-        'O visitante explora telas e ilustrações e escolhe as peças no catálogo. O carrinho organiza o pedido em uma mensagem para a artista no WhatsApp.',
-        'Visitors can explore paintings and illustrations and select pieces from the catalog. The cart turns their order into a WhatsApp message for the artist.',
-      ],
-      stack: 'HTML, CSS, JavaScript',
-      site: 'https://rayanni.com.br/',
-      repo: 'https://github.com/kdsolutions2026/Rayanni',
-    },
-    {
-      id: 'kd',
-      title: 'KD Solutions',
-      type: ['Site institucional · KD Solutions', 'Company website · KD Solutions'],
-      role: [
-        'Desenvolvi páginas responsivas com a equipe da empresa que cofundei. Trabalhei na integração do formulário de contato e na configuração da publicação.',
-        'I built responsive pages with the team at the company I co-founded. I also worked on the contact form integration and deployment setup.',
-      ],
-      result: [
-        'O site apresenta os trabalhos e serviços da KD. Quando o visitante pede um orçamento, uma função na Vercel encaminha a solicitação por e-mail para a equipe.',
-        'The website presents our services and past work. When a visitor requests a quote, a Vercel function forwards the inquiry to our team by email.',
-      ],
-      stack: 'JavaScript, GSAP, Vercel, Resend',
-      site: 'https://kdsolutionsweb.com.br/',
-      repo: 'https://github.com/kdsolutions2026/KD-Solutions',
     },
   ];
 
@@ -189,11 +243,24 @@
           ? tr('Role para explorar', 'Scroll to explore')
           : links[current + 1].textContent;
   }
+  // Mantém o mesmo controle e o estado do som ao mudar de tamanho.
+  const compact = matchMedia('(max-width: 700px)');
+  const soundButton = $('#sound');
+  function placeSound() {
+    if (compact.matches) $('.preferences').prepend(soundButton);
+    else menu.before(soundButton);
+  }
+  compact.addEventListener('change', placeSound);
+  placeSound();
   function refreshSettings() {
     $('#sound').title =
       $('#sound').getAttribute('aria-pressed') === 'true'
         ? tr('Desativar som', 'Mute sound')
         : tr('Ativar som', 'Enable sound');
+    soundButton.dataset.label =
+      soundButton.getAttribute('aria-pressed') === 'true'
+        ? tr('Som ligado', 'Sound on')
+        : tr('Som desligado', 'Sound off');
     $('.motion-control').textContent = document.body.classList.contains('paused')
       ? tr('Retomar animações', 'Resume animations')
       : tr('Pausar animações', 'Pause animations');
@@ -217,7 +284,8 @@
     nav.setAttribute('aria-label', tr('Seções', 'Sections'));
     $('.email span').textContent = '';
     ticks.forEach((tick, i) => label(tick, links[i].textContent));
-    preview.setAttribute('aria-label', tr('Abrir ', 'Open ') + $('.row.on').textContent);
+    $$('.row small').forEach((el, i) => (el.textContent = tr(...projects[i].category)));
+    preview.setAttribute('aria-label', tr('Abrir ', 'Open ') + $('.row.on span').textContent);
     refreshNext();
     refreshSettings();
     refreshTheme();
@@ -290,7 +358,7 @@
     if (!moving()) return;
     const ease = 'cubic-bezier(.22,.76,.18,1)';
     const elements = page.querySelectorAll(
-      '.intro h1 span,.intro p,.actions,.about > *, .dev-copy > *, .work h2,.row,#preview,.contact > *',
+      '.intro h1 span,.intro p,.actions,.about > *, .dev-copy > *, .stack > div, .dev > .pill, .work h2,.row,#preview,.contact > *',
     );
     elements.forEach((el, i) => {
       el.animate(
@@ -298,25 +366,16 @@
           { opacity: 0, transform: 'translateY(' + direction * (first ? 54 : 32) + 'px)' },
           { opacity: 1, transform: 'none' },
         ],
-        { duration: 700, delay: (first ? 280 : 310) + i * 47, easing: ease, fill: 'backwards' },
-      );
-    });
-    page.querySelectorAll('.skills span').forEach((el, i) => {
-      el.animate(
-        [
-          { opacity: 0, transform: 'translateX(' + (i < 5 ? -150 : 150) + 'px)' },
-          { opacity: 1, transform: 'none' },
-        ],
-        { duration: 600, delay: 370 + (i % 5) * 69, fill: 'backwards', easing: ease },
+        { duration: 590, delay: (first ? 200 : 240) + i * 36, easing: ease, fill: 'backwards' },
       );
     });
     if (page === pages[0]) {
       $('.sculpture').animate(
         [
-          { opacity: 0, transform: 'scale(.65) rotate(-24deg)' },
+          { opacity: 0, transform: 'scale(.91) rotate(-6deg)' },
           { opacity: 1, transform: 'none' },
         ],
-        { duration: 1150, delay: first ? 240 : 180, easing: ease, fill: 'backwards' },
+        { duration: 950, delay: first ? 240 : 180, easing: ease, fill: 'backwards' },
       );
     }
   }
@@ -505,21 +564,26 @@
     detail(`
       <h2 id="detail-title">${p.title}<b>.</b></h2>
       <small>${tr(...p.type)}</small>
-     <h3>${tr('Minha contribuição', 'My contribution')}</h3>
-     <p>${tr(...p.role)}</p>
+      <div class="links">${external(p.site, tr('Visitar site', 'Visit site'))}${external(p.repo, tr('Ver código', 'View code'))}${!p.site ? external('assets/projetos/' + p.id + '.webp', tr('Ampliar prévia', 'Enlarge preview')) : ''}</div>
+      <h3>${tr('Desafio', 'Challenge')}</h3>
+      <p>${tr(...p.challenge)}</p>
+      <h3>${tr('Minha contribuição', 'My contribution')}</h3>
+      <p>${tr(...p.role)}</p>
       <img width="1280" height="${p.id === 'kd' || p.id === 'becker' ? 800 : 809}" src="assets/projetos/${p.id}.webp" alt="${tr('Página inicial de ' + p.title, p.title + ' homepage')}">
+      <h3>${tr('Solução técnica', 'Technical approach')}</h3>
+      <p>${tr(...p.solution)}</p>
       <h3>${tr('Resultado', 'Outcome')}</h3>
       <p>${tr(...p.result)}</p>
-      <h3>${p.id === 'fama' ? tr('Integração e hospedagem', 'Integration and hosting') : tr('Tecnologias', 'Technologies')}</h3>
-      <p>${p.stack}</p>
-      <div class="links">${external(p.site, tr('Visitar site', 'Visit site'))}${external(p.repo, tr('Ver código', 'View code'))}${!p.site ? external('assets/projetos/' + p.id + '.webp', tr('Ampliar prévia', 'Enlarge preview')) : ''}</div>`);
+      <h3>${tr('Tecnologias', 'Technologies')}</h3>
+      <p>${p.stack}</p>`);
   }
   const preview = $('#preview');
   projects.forEach((p) => {
     const row = document.createElement('button'),
       img = new Image();
     row.className = 'row';
-    row.innerHTML = p.title + arrow;
+    row.innerHTML = '<span>' + p.title + '</span><small></small>' + arrow;
+    row.setAttribute('aria-haspopup', 'dialog');
     img.sizes = '(max-aspect-ratio: 1/1) 87vw, 44vw';
     img.srcset = 'assets/projetos/' + p.id + '-p.webp 640w, assets/projetos/' + p.id + '.webp 1280w';
     img.src = 'assets/projetos/' + p.id + '.webp';
@@ -536,7 +600,9 @@
       preview.onclick = () => showProject(p);
     }
     row.onfocus = select;
-    row.onpointerenter = select;
+    row.onpointerenter = (event) => {
+      if (event.pointerType !== 'touch') select();
+    };
     row.onclick = () => {
       select();
       showProject(p);

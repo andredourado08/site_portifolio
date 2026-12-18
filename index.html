@@ -29,9 +29,9 @@
       } catch {}
     </script>
     <link rel="stylesheet" href="assets/motion/motion.css" />
-    <link rel="stylesheet" href="style.css?v=projects1" />
-    <script defer src="main.js?v=projects1"></script>
-    <script defer src="forma.js?v=red1"></script>
+    <link rel="stylesheet" href="style.css?v=2" />
+    <script defer src="main.js?v=2"></script>
+    <script defer src="forma.js?v=2"></script>
   </head>
   <body>
     <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -78,7 +78,13 @@
             <h1 id="name">
               <span>André</span> <span>Dourado<b>.</b></span>
             </h1>
-            <p data-en="Software developer">Desenvolvedor de software</p>
+            <p class="role" data-en="Software developer">Desenvolvedor de software</p>
+            <p class="summary">
+              <span data-en="Co-founder of ">Cofundador da </span><a href="#sobre">KD Solutions</a
+              ><span data-en=". I build websites, automate workflows and create data dashboards."
+                >. Crio sites, automações e painéis de dados.</span
+              >
+            </p>
             <div class="actions">
               <a class="btn pill primary" href="#projetos"
                 ><span data-en="View projects">Ver projetos</span
@@ -150,52 +156,57 @@
       </section>
       <section id="dev" aria-labelledby="dev-title" tabindex="-1" inert>
         <div class="wrap dev">
-          <div class="skills">
-            <span style="--i: 0"
-              ><img width="24" height="24" src="assets/icons/html5.svg" alt="" />HTML5</span
-            >
-            <span style="--i: 1"
-              ><img width="24" height="24" src="assets/icons/css.svg" alt="" />CSS</span
-            >
-            <span style="--i: 2"
-              ><img width="24" height="24" src="assets/icons/javascript.svg" alt="" />JavaScript</span
-            >
-            <span style="--i: 3"
-              ><img width="24" height="24" src="assets/icons/typescript.svg" alt="" />TypeScript</span
-            >
-            <span style="--i: 4"
-              ><img width="24" height="24" src="assets/icons/git.svg" alt="" />Git</span
-            >
-          </div>
           <div class="dev-copy">
-            <h2 id="dev-title">Dev<b>.</b></h2>
+            <h2 id="dev-title"><span data-en="Technologies">Tecnologias</span><b>.</b></h2>
             <p
-              data-en="I started using Python and SQL while studying data science. At KD Solutions, I build dashboards and automate tasks. I’m now focusing on back-end development, APIs and databases."
+              data-en="I use Python and SQL to automate tasks and prepare data for dashboards. My current focus is back-end development, APIs and databases."
             >
-              Aprendi Python e SQL no curso técnico de Ciência de Dados. Na KD Solutions, crio dashboards
-              e automações. Hoje aprofundo meus estudos em back-end, APIs e bancos de dados.
+              Uso Python e SQL para automatizar tarefas e preparar dados para painéis. Hoje, meu foco é o
+              desenvolvimento back-end, com APIs e bancos de dados.
             </p>
-            <a class="btn pill" href="#projetos"
-              ><span data-en="View projects">Ver projetos</span> <svg><use href="#arrow" /></svg
-            ></a>
           </div>
-          <div class="skills right">
-            <span style="--i: 0"
-              ><img width="24" height="24" src="assets/icons/python.svg" alt="" />Python</span
-            >
-            <span style="--i: 1"
-              ><img width="24" height="24" src="assets/icons/php.svg" alt="" />PHP</span
-            >
-            <span style="--i: 2"
-              ><img width="24" height="24" src="assets/icons/mysql.svg" alt="" />MySQL</span
-            >
-            <span style="--i: 3"
-              ><img width="24" height="24" src="assets/icons/cloudflare.svg" alt="" />Cloudflare</span
-            >
-            <span style="--i: 4"
-              ><img width="24" height="24" src="assets/icons/vercel.svg" alt="" />Vercel</span
-            >
-          </div>
+          <dl class="stack">
+            <div>
+              <dt>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m7 6-6 6 6 6m10-12 6 6-6 6m-3-15-4 18" /></svg
+                >Front-end
+              </dt>
+              <dd>HTML, CSS, JavaScript, TypeScript</dd>
+            </div>
+            <div>
+              <dt>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="2" y="3" width="20" height="7" rx="2" />
+                  <rect x="2" y="14" width="20" height="7" rx="2" />
+                  <path d="M6 6.5h1M6 17.5h1" /></svg
+                >Back-end
+              </dt>
+              <dd>PHP, Python, APIs</dd>
+            </div>
+            <div>
+              <dt>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <ellipse cx="12" cy="5" rx="9" ry="3.5" />
+                  <path d="M3 5v14a9 3.5 0 0 0 18 0V5M3 12a9 3.5 0 0 0 18 0" /></svg
+                ><span data-en="Data">Dados</span>
+              </dt>
+              <dd>SQL, MySQL, Power BI</dd>
+            </div>
+            <div>
+              <dt>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M7 19a5 5 0 1 1-.6-10A6.5 6.5 0 0 1 19 10a4.5 4.5 0 0 1-1 9M12 22V11m-4 4 4-4 4 4"
+                  /></svg
+                ><span data-en="Infrastructure and tools">Infraestrutura e ferramentas</span>
+              </dt>
+              <dd>Git, Cloudflare, Vercel</dd>
+            </div>
+          </dl>
+          <a class="btn pill" href="#projetos"
+            ><span data-en="View projects">Ver projetos</span><svg><use href="#arrow" /></svg
+          ></a>
         </div>
       </section>
       <section id="projetos" aria-labelledby="projects-title" tabindex="-1" inert>
@@ -257,10 +268,12 @@
       <div class="wrap">
         <a href="#inicio" data-en="Home">Início</a>
         <a href="#sobre" data-en="About">Sobre</a>
-        <a href="#dev">Dev</a>
+        <a href="#dev" data-en="Technologies">Tecnologias</a>
         <a href="#projetos" data-en="Projects">Projetos</a>
         <a href="#contato" data-en="Contact">Contato</a>
-        <button class="motion-control" aria-pressed="false">Pausar animações</button>
+        <div class="preferences">
+          <button class="motion-control" aria-pressed="false">Pausar animações</button>
+        </div>
       </div>
     </nav>
     <dialog aria-labelledby="detail-title">
